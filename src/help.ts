@@ -4,7 +4,7 @@ export const HELP = `pomodoro ${VERSION} - a zero-dependency terminal focus time
 
 Usage:
   pomodoro start [options]        Run one pomodoro set with a countdown
-  pomodoro stats [--today|--week|--all]
+  pomodoro stats [--today|--week|--all] [--json]
                                  Show focus statistics (default: --today)
   pomodoro log [--json]          List recorded sessions, newest first
   pomodoro config [--set key=value]

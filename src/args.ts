@@ -6,7 +6,7 @@ export type Command =
   | { name: "help" }
   | { name: "version" }
   | { name: "start"; work?: number; break?: number; long?: number; cycles?: number; task?: string }
-  | { name: "stats"; range: Range }
+  | { name: "stats"; range: Range; json: boolean }
   | { name: "log"; json: boolean }
   | { name: "config"; sets: string[] };
 
@@ -35,7 +35,8 @@ function flagValue(args: string[], index: number, name: string): { value: string
   const equals = arg.indexOf("=");
   if (equals >= 0) return { value: arg.slice(equals + 1), next: index + 1 };
   const value = args[index + 1];
-  if (value === undefined) throw new UsageError(`Missing value for ${name}.`);
+  // A following option is a forgotten value, not a value.
+  if (value === undefined || value.startsWith("--")) throw new UsageError(`Missing value for ${name}.`);
   return { value, next: index + 2 };
 }
 
@@ -72,13 +73,15 @@ function parseStart(args: string[]): Command {
 function parseStats(args: string[]): Command {
   if (wantsHelp(args)) return { name: "help" };
   let range: Range = "today";
+  let json = false;
   for (const arg of args) {
     if (arg === "--today") range = "today";
     else if (arg === "--week") range = "week";
     else if (arg === "--all") range = "all";
-    else throw new UsageError(`Unknown option "${arg}" for "stats". Options: --today, --week, --all.`);
+    else if (arg === "--json") json = true;
+    else throw new UsageError(`Unknown option "${arg}" for "stats". Options: --today, --week, --all, --json.`);
   }
-  return { name: "stats", range };
+  return { name: "stats", range, json };
 }
 
 function parseLog(args: string[]): Command {

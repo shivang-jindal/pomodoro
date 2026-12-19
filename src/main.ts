@@ -61,7 +61,7 @@ export async function main(argv: string[], io: CliIO): Promise<number> {
       return 0;
     }
     if (command.name === "start") return await runStart(command, io);
-    if (command.name === "stats") return runStats(command.range, io);
+    if (command.name === "stats") return runStats(command.range, command.json, io);
     if (command.name === "log") return runLog(command.json, io);
     return runConfig(command.sets, io);
   } catch (error) {
@@ -160,7 +160,7 @@ async function runStart(command: Extract<Command, { name: "start" }>, io: CliIO)
   }
 }
 
-function runStats(range: Range, io: CliIO): number {
+function runStats(range: Range, json: boolean, io: CliIO): number {
   const home = pomodoroHome(io.env);
   const history = loadHistory(home);
   if (history.problems.length > 0) {
@@ -168,6 +168,10 @@ function runStats(range: Range, io: CliIO): number {
   }
   const now = new Date((io.overrides?.clock ?? systemClock).now());
   const summary = summarize(history.sessions, range, now);
+  if (json) {
+    io.stdout.write(`${JSON.stringify(summary, null, 2)}\n`);
+    return 0;
+  }
   const lines: string[] = [rangeTitle(range, now)];
   lines.push(`  Pomodoros    ${summary.pomodoros}`);
   lines.push(`  Focus time   ${formatMinutes(summary.focusMinutes)}`);

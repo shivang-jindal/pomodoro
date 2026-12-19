@@ -60,6 +60,12 @@ test("invalid start values are usage errors", async () => {
   assert.match(result.stderr, /positive number of minutes/);
 });
 
+test("a start option does not take the next option as its value", async () => {
+  const result = await run(["start", "--task", "--work", "1"], NO_HOME);
+  assert.equal(result.code, 2);
+  assert.match(result.stderr, /Missing value for --task/);
+});
+
 test("unknown stats flags are usage errors", async () => {
   const result = await run(["stats", "--bogus"], NO_HOME);
   assert.equal(result.code, 2);
@@ -168,6 +174,24 @@ test("stats exits 1 with a clear message when history is corrupt", async () => {
     const result = await run(["stats"], home.dir);
     assert.equal(result.code, 1);
     assert.match(result.stderr, /not valid JSON/);
+  } finally {
+    home.cleanup();
+  }
+});
+
+test("stats --json prints the summary as JSON", async () => {
+  const home = tempHome();
+  try {
+    const now = new Date(2026, 2, 10, 12, 0);
+    const start = new Date(2026, 2, 10, 9, 0);
+    const end = new Date(2026, 2, 10, 9, 25);
+    appendSession(home.dir, session({ start: start.toISOString(), end: end.toISOString(), minutes: 25 }));
+    const result = await run(["stats", "--json"], home.dir, { clock: new FakeClock(now.getTime()) });
+    assert.equal(result.code, 0);
+    const parsed = JSON.parse(result.stdout) as { range: string; pomodoros: number; focusMinutes: number };
+    assert.equal(parsed.range, "today");
+    assert.equal(parsed.pomodoros, 1);
+    assert.equal(parsed.focusMinutes, 25);
   } finally {
     home.cleanup();
   }

@@ -64,6 +64,7 @@ When stdin is piped, send single characters (`q`, `s`, `p`) instead of words.
 pomodoro stats            # today
 pomodoro stats --week     # last 7 days
 pomodoro stats --all      # everything
+pomodoro stats --week --json   # the same numbers as JSON, for scripts
 ```
 
 ```
