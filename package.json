@@ -1,0 +1,33 @@
+{
+  "name": "pomodoro",
+  "version": "0.1.0",
+  "description": "A zero-dependency terminal pomodoro timer with stats - an open-source replacement for paid focus timers.",
+  "type": "module",
+  "bin": {
+    "pomodoro": "src/cli.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/cli.ts",
+    "test": "node --test"
+  },
+  "keywords": [
+    "pomodoro",
+    "focus",
+    "timer",
+    "cli",
+    "productivity",
+    "terminal"
+  ],
+  "author": "Shivang Jindal",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shivang-jindal/pomodoro.git"
+  }
+}
