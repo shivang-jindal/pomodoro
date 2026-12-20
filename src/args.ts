@@ -8,7 +8,8 @@ export type Command =
   | { name: "start"; work?: number; break?: number; long?: number; cycles?: number; task?: string }
   | { name: "stats"; range: Range; json: boolean }
   | { name: "log"; json: boolean }
-  | { name: "config"; sets: string[] };
+  | { name: "config"; sets: string[] }
+  | { name: "completions"; shell: string };
 
 export function parseArgs(argv: string[]): Command {
   const [first, ...rest] = argv;
@@ -22,6 +23,7 @@ export function parseArgs(argv: string[]): Command {
   if (first === "stats") return parseStats(rest);
   if (first === "log") return parseLog(rest);
   if (first === "config") return parseConfig(rest);
+  if (first === "completions") return parseCompletions(rest);
   throw new UsageError(`Unknown command "${first}". Run "pomodoro --help" for usage.`);
 }
 
@@ -112,4 +114,12 @@ function parseConfig(args: string[]): Command {
     }
   }
   return { name: "config", sets };
+}
+
+function parseCompletions(args: string[]): Command {
+  if (wantsHelp(args)) return { name: "help" };
+  const [shell, extra] = args;
+  if (shell === undefined) throw new UsageError('Usage: pomodoro completions <bash|zsh|fish|powershell>');
+  if (extra !== undefined) throw new UsageError(`Unexpected argument "${extra}".`);
+  return { name: "completions", shell };
 }

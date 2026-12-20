@@ -2,6 +2,7 @@ import { parseArgs } from "./args.ts";
 import type { Command } from "./args.ts";
 import { systemClock, systemScheduler } from "./clock.ts";
 import type { Clock, Scheduler } from "./clock.ts";
+import { completionScript } from "./completions.ts";
 import { applySetting, configPath, formatConfig, loadConfig, pomodoroHome, saveConfig } from "./config.ts";
 import { DataError, UsageError } from "./errors.ts";
 import { formatMinutes, minutesLabel, pad2, plural } from "./format.ts";
@@ -63,6 +64,10 @@ export async function main(argv: string[], io: CliIO): Promise<number> {
     if (command.name === "start") return await runStart(command, io);
     if (command.name === "stats") return runStats(command.range, command.json, io);
     if (command.name === "log") return runLog(command.json, io);
+    if (command.name === "completions") {
+      io.stdout.write(completionScript(command.shell));
+      return 0;
+    }
     return runConfig(command.sets, io);
   } catch (error) {
     return reportError(error, io);

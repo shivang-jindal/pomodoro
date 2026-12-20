@@ -9,6 +9,8 @@ Usage:
   pomodoro log [--json]          List recorded sessions, newest first
   pomodoro config [--set key=value]
                                  Show or change saved settings
+  pomodoro completions <bash|zsh|fish|powershell>
+                                 Print a shell completion script
   pomodoro --help | --version
 
 Start options (override saved config):

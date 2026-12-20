@@ -11,6 +11,7 @@ Your focus data should not be locked behind a subscription or a phone app. This 
 - Every phase recorded to a local JSON history (task, type, start, end, minutes)
 - Stats for today, the last 7 days or all time: pomodoros, focus minutes, break minutes, best day, per-task breakdown
 - Settings persisted under `POMODORO_HOME`
+- Shell completions for bash, zsh, fish and PowerShell
 - Terminal bell on every phase change, plus a best-effort Windows toast with no extra dependency
 - Raw stdin key handling on a TTY, a plain line-based fallback when piped
 
@@ -109,6 +110,25 @@ pomodoro config --set work=30 --set bell=false
 | `toast` | best-effort Windows toast | `true` |
 
 Flags on `start` override saved settings for that run.
+
+### Shell completions
+
+`pomodoro completions <shell>` prints a completion script for bash, zsh, fish
+or PowerShell.
+
+```sh
+# bash
+pomodoro completions bash > ~/.local/share/bash-completion/completions/pomodoro
+
+# zsh (a directory on your $fpath)
+pomodoro completions zsh > "${fpath[1]}/_pomodoro"
+
+# fish
+pomodoro completions fish > ~/.config/fish/completions/pomodoro.fish
+
+# PowerShell (appended to your profile)
+pomodoro completions powershell >> $PROFILE
+```
 
 ## Data
 
